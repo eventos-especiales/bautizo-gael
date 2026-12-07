@@ -26,7 +26,7 @@ const SLUGS={
 "alex-romina":"18",
 "invitacion":"19"
 };
-const codigo=SLUGS[location.pathname.split('/').filter(Boolean).pop().toLowerCase()]||'19';
+const codigo=new URLSearchParams(location.search).get('i')||'19';
 
 const invitado=INVITADOS[codigo]||INVITADOS['19'];
 document.getElementById('guestline').textContent='Invitación para '+invitado.nombre;
