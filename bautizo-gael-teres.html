@@ -4,7 +4,30 @@
 const INVITADOS={
 "01":{nombre:"Teresita Borja",adultos:1,ninos:0},"02":{nombre:"Sr. Pablo Pino y esposa",adultos:2,ninos:0},"03":{nombre:"Sr. Andrés Pino y familia",adultos:2,ninos:1},"04":{nombre:"Sr. Michael Pino y esposa",adultos:2,ninos:0},"05":{nombre:"Srta. Karen Pino y familia",adultos:1,ninos:1},"06":{nombre:"Sr. Mario Ulloa y familia",adultos:4,ninos:0},"07":{nombre:"Sr. Mario Alejandro Ulloa y esposa",adultos:2,ninos:0},"08":{nombre:"Sr. Gabriel Vergara y familia",adultos:3,ninos:0},"09":{nombre:"Sr. Giovanny Hidrovo y familia",adultos:2,ninos:1},"10":{nombre:"Sr. Miguel Herrera y familia",adultos:2,ninos:1},"11":{nombre:"Srta. Verónica Vergara y familia",adultos:3,ninos:0},"12":{nombre:"Sra. Amparo Vásconez y familia",adultos:2,ninos:0},"13":{nombre:"Sr. Daniel Vásconez y familia",adultos:4,ninos:0},"14":{nombre:"Sr. Sebastián Cabezas y familia",adultos:2,ninos:1},"15":{nombre:"Sr. Christian Pazmiño y familia",adultos:2,ninos:2},"16":{nombre:"Sra. Anita y familia",adultos:3,ninos:1},"17":{nombre:"Srta. Carmen Briones y familia",adultos:1,ninos:1},"18":{nombre:"Sr. Alex y Romina",adultos:1,ninos:0},"19":{nombre:"Invitado especial",adultos:1,ninos:0}
 };
-const codigo=new URLSearchParams(location.search).get('i')||'19';
+
+const SLUGS={
+"teresita":"01",
+"flia-pino":"02",
+"andres-pino":"03",
+"michel-pino":"04",
+"karen-pino":"05",
+"flia-ulloa":"06",
+"mario-ulloa":"07",
+"gabriel-vergara":"08",
+"flia-hidrovo":"09",
+"flia-herrera":"10",
+"veronica-vergara":"11",
+"amparo-vasconez":"12",
+"daniel-vasconez":"13",
+"flia-cabezas":"14",
+"christian-pazmino":"15",
+"anita":"16",
+"carmen-briones":"17",
+"alex-romina":"18",
+"invitacion":"19"
+};
+const codigo=SLUGS[location.pathname.split('/').filter(Boolean).pop().toLowerCase()]||'19';
+
 const invitado=INVITADOS[codigo]||INVITADOS['19'];
 document.getElementById('guestline').textContent='Invitación para '+invitado.nombre;
 document.getElementById('adults').textContent=invitado.adultos;
